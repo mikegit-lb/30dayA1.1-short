@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30-Day English Challenge (A1-A2)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #e0e7ff;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 16px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --primary-light: #312e81;
+            --success: #10b981;
+            --success-light: #064e3b;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 3rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.875rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            min-width: 180px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .day-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .day-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .day-num {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .badge.a2 {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .day-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .day-topic {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .day-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            margin-top: auto;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .status-indicator.completed {
+            color: var(--success);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--text-secondary);
+        }
+
+        .status-indicator.completed .status-dot {
+            background-color: var(--success);
+        }
+
+        .action-link {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .reset-btn {
+            background: none;
+            border: 1px solid var(--error);
+            color: var(--error);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 3rem;
+            display: inline-block;
+        }
+
+        .reset-btn:hover {
+            background-color: var(--error-light);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Daily English Exercises</div>
+            <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">
+                <span id="theme-icon">&#x1f319;</span>
+            </button>
+        </header>
+
+        <main>
+            <div class="hero">
+                <h1>30-Day ESL Challenge</h1>
+                <p>Improve your vocabulary, reading, writing, and speaking skills with daily 10-15 minute interactive lessons.</p>
+                
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stats-completed">0/30</div>
+                        <div class="stat-label">Days Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stats-pct">0%</div>
+                        <div class="stat-label">Progress</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid" id="exercises-grid">
+                <!-- Programmatically generated Day Cards -->
+            </div>
+
+            <div style="text-align: center;">
+                <button class="reset-btn" onclick="resetProgress()">Reset Progress</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 ESL Learning Center. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const exercises = [
+            { day: 1, level: "A1", topic: "Present Simple", desc: "Daily Routine, Habits, & Facts" },
+            { day: 2, level: "A1", topic: "Present Continuous", desc: "Actions Happening Right Now" },
+            { day: 3, level: "A1", topic: "Present Simple vs. Continuous", desc: "Habits vs. Ongoing Actions" },
+            { day: 4, level: "A1", topic: "Past Simple (Regular)", desc: "Finished Actions & Yesterday" },
+            { day: 5, level: "A1", topic: "Past Simple (Irregular)", desc: "Irregular Verbs & Last Weekend" },
+            { day: 6, level: "A1", topic: "Will vs. Be Going To", desc: "Simple Future Plans & Predictions" },
+            { day: 7, level: "A1", topic: "Comparatives", desc: "Comparing Cities, Objects, & Animals" },
+            { day: 8, level: "A1", topic: "Superlatives", desc: "World Records & Extremes" },
+            { day: 9, level: "A1", topic: "Vocabulary & Grammar Mix", desc: "Family, Hobbies, & Home" },
+            { day: 10, level: "A1", topic: "Reading Practice", desc: "An Email from a Friend" },
+            { day: 11, level: "A1", topic: "Speaking Practice", desc: "Introductions & Social English" },
+            { day: 12, level: "A1", topic: "Writing Practice", desc: "Describing My Favorite Place" },
+            { day: 13, level: "A2", topic: "Present Tenses Review", desc: "Work, Travel, & State Verbs" },
+            { day: 14, level: "A2", topic: "Past Simple Storytelling", desc: "A Travel Story & Sequential Actions" },
+            { day: 15, level: "A2", topic: "Future Plans (Be Going To)", desc: "Holiday Plans & Prior Decisions" },
+            { day: 16, level: "A2", topic: "Future Predictions", desc: "Will vs. Be Going To (Predictions)" },
+            { day: 17, level: "A2", topic: "Comparatives & Superlatives", desc: "Technology, Speed, & Equal Comparison" },
+            { day: 18, level: "A2", topic: "Vocabulary & Quantifiers", desc: "Food, Cooking, & Countable/Uncountable" },
+            { day: 19, level: "A2", topic: "Reading (Should / Must)", desc: "Healthy Lifestyle Advice & Rules" },
+            { day: 20, level: "A2", topic: "Speaking (Ordering Food)", desc: "Polite Request Phrases at a Cafe" },
+            { day: 21, level: "A2", topic: "Writing (Holiday Postcard)", desc: "Past Simple & Continuous in Travel Writing" },
+            { day: 22, level: "A2", topic: "Grammar Mix (Present & Past)", desc: "Integrating Daily Routines & History" },
+            { day: 23, level: "A2", topic: "Future Mix (Will / Be Going To)", desc: "Arrangements, Intentions, & Promises" },
+            { day: 24, level: "A2", topic: "Comparatives vs. Superlatives", desc: "Equal Comparison & Extremes Review" },
+            { day: 25, level: "A2", topic: "Vocabulary (Jobs)", desc: "Occupations, Responsibilities, & Workplaces" },
+            { day: 26, level: "A2", topic: "Reading (Can / Have to)", desc: "Job Descriptions, Rules, & Abilities" },
+            { day: 27, level: "A2", topic: "Writing (Course Inquiry)", desc: "Indirect Questions & Formal Emails" },
+            { day: 28, level: "A2", topic: "Speaking (Weekend Invitations)", desc: "Present Continuous for Arrangements" },
+            { day: 29, level: "A2", topic: "Grammar & Vocab Catch-up", desc: "Comprehensive Mixed Travel Review" },
+            { day: 30, level: "A2", topic: "Capstone Quiz", desc: "Final Reflections & Mastery Test" }
+        ];
+
+        function init() {
+            initTheme();
+            renderGrid();
+            updateStats();
+        }
+
+        function initTheme() {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('theme-icon').innerHTML = theme === 'dark' ? '&#x2600;&#xfe0f;' : '&#x1f319;';
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.getElementById('theme-icon').innerHTML = next === 'dark' ? '&#x2600;&#xfe0f;' : '&#x1f319;';
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('exercises-grid');
+            grid.innerHTML = '';
+
+            exercises.forEach(ex => {
+                const isCompleted = localStorage.getItem(`day_${String(ex.day).padStart(2, '0')}_completed`) === 'true';
+                const fileLink = `day${String(ex.day).padStart(2, '0')}.html`;
+                
+                const card = document.createElement('a');
+                card.className = 'day-card';
+                card.href = fileLink;
+
+                const lvlClass = ex.level === "A2" ? "badge a2" : "badge";
+                const statusClass = isCompleted ? "status-indicator completed" : "status-indicator";
+                const statusText = isCompleted ? "Completed" : "Not Started";
+
+                card.innerHTML = `
+                    <div>
+                        <div class="day-header">
+                            <span class="day-num">Day ${String(ex.day).padStart(2, '0')}</span>
+                            <span class="${lvlClass}">${ex.level}</span>
+                        </div>
+                        <h2 class="day-title">${ex.topic}</h2>
+                        <p class="day-topic">${ex.desc}</p>
+                    </div>
+                    <div class="day-footer">
+                        <div class="${statusClass}">
+                            <div class="status-dot"></div>
+                            <span>${statusText}</span>
+                        </div>
+                        <span class="action-link">${isCompleted ? 'Review' : 'Start'} &rarr;</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateStats() {
+            let completed = 0;
+            exercises.forEach(ex => {
+                if (localStorage.getItem(`day_${String(ex.day).padStart(2, '0')}_completed`) === 'true') {
+                    completed++;
+                }
+            });
+
+            const pct = Math.round((completed / exercises.length) * 100);
+            document.getElementById('stats-completed').innerText = `${completed}/${exercises.length}`;
+            document.getElementById('stats-pct').innerText = `${pct}%`;
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all your progress?')) {
+                exercises.forEach(ex => {
+                    localStorage.removeItem(`day_${String(ex.day).padStart(2, '0')}_completed`);
+                    localStorage.removeItem(`day_${String(ex.day).padStart(2, '0')}_score`);
+                });
+                renderGrid();
+                updateStats();
+            }
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

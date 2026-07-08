@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 13 - Present Simple vs. Present Continuous: Work & Travel (A2)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        
+:root {
+    --bg-primary: #f8fafc;
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #e0e7ff;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --error: #ef4444;
+    --error-light: #fee2e2;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --radius: 16px;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-card: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-light: #312e81;
+    --success: #10b981;
+    --success-light: #064e3b;
+    --error: #f43f5e;
+    --error-light: #4c0519;
+    --border: #334155;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.825rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+}
+
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.025em;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.progress-bar-container {
+    background-color: var(--border);
+    height: 8px;
+    border-radius: 9999px;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-color: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.6rem 1.2rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    position: relative;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tab-btn:hover {
+    background-color: var(--bg-primary);
+    color: var(--primary);
+}
+
+.tab-btn.active {
+    color: var(--primary);
+    background-color: var(--primary-light);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reference Block */
+.reference-block {
+    background-color: var(--bg-primary);
+    border-left: 5px solid var(--primary);
+    padding: 1.5rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 2rem;
+}
+
+.reference-block h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.reference-block ul {
+    list-style-position: inside;
+    padding-left: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.reference-block li {
+    margin-bottom: 0.5rem;
+}
+
+.vocab-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.vocab-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.vocab-word {
+    font-weight: 800;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+/* Question CSS */
+.question-block {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.question-block:last-child {
+    border-bottom: none;
+}
+
+.question-text {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.option-btn {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 0.9rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.option-btn:hover {
+    border-color: var(--primary);
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.option-btn.selected {
+    border-color: var(--primary);
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.option-btn.correct {
+    border-color: var(--success);
+    background-color: var(--success-light);
+    color: var(--success) !important;
+    font-weight: 700;
+}
+
+.option-btn.incorrect {
+    border-color: var(--error);
+    background-color: var(--error-light);
+    color: var(--error) !important;
+    font-weight: 700;
+}
+
+.fill-input {
+    background-color: var(--bg-primary);
+    border: 2px solid var(--border);
+    color: var(--text-primary);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    width: 200px;
+    text-align: center;
+}
+
+.fill-input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.fill-input.correct {
+    border-color: var(--success);
+    background-color: var(--success-light);
+    color: var(--success);
+    font-weight: 700;
+}
+
+.fill-input.incorrect {
+    border-color: var(--error);
+    background-color: var(--error-light);
+    color: var(--error);
+    font-weight: 700;
+}
+
+.explanation {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: var(--bg-primary);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    display: none;
+    color: var(--text-secondary);
+    border-left: 3px solid var(--success);
+}
+
+.explanation.show {
+    display: block;
+}
+
+/* Audio Player */
+.audio-btn {
+    background: var(--primary-light);
+    border: none;
+    cursor: pointer;
+    color: var(--primary);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.85rem;
+    gap: 0.4rem;
+    font-weight: 700;
+}
+
+.audio-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Section 2 Reading styling */
+.reading-passage {
+    background-color: var(--bg-primary);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2.5rem;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    border: 1px solid var(--border);
+    box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+}
+
+/* Section 3 UI */
+.production-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 1.2rem;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1.05rem;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.word-count {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: right;
+    margin-top: -1rem;
+    font-weight: 600;
+}
+
+.btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.85rem 1.75rem;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 6px -1px var(--primary-light);
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-primary);
+    border-color: var(--text-secondary);
+    transform: none;
+}
+
+.model-answer-box {
+    background-color: var(--success-light);
+    border: 1.5px solid var(--success);
+    color: var(--text-primary);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-top: 1.5rem;
+    display: none;
+}
+
+.model-answer-box.show {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+/* Speech simulator */
+.speech-simulator {
+    border: 2px dashed var(--border);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    background-color: var(--bg-primary);
+    margin-bottom: 1rem;
+}
+
+.recording-status {
+    font-weight: 800;
+    color: var(--error);
+    margin: 1.25rem 0;
+    display: none;
+}
+
+.recording-status.active {
+    display: block;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* Nav Controls */
+.nav-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+}
+
+/* Summary CSS */
+.summary-card {
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 2rem auto;
+    border: 5px solid var(--primary);
+    box-shadow: 0 10px 15px -3px var(--primary-light);
+}
+
+.confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.learning-tip {
+    background-color: #fef3c7;
+    border-left: 5px solid #d97706;
+    color: #92400e;
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dashboard-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.dashboard-link:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: var(--primary-light);
+}
+
+    </style>
+</head>
+<body>
+    <canvas id="confetti" class="confetti-canvas"></canvas>
+    <div class="container">
+        <header>
+            <div class="header-info">
+                <a href="index.html" class="dashboard-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Dashboard
+                </a>
+                <span class="badge">Day 13</span>
+                <span class="badge" style="background-color: var(--border); color: var(--text-secondary);">A2 Level</span>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">
+                <span id="theme-icon">&#x1f319;</span>
+            </button>
+        </header>
+
+        <div class="card">
+            <h1>Present Simple vs. Present Continuous: Work & Travel</h1>
+            <p class="subtitle">Focus: Grammar, Vocabulary, Reading, and Practice</p>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab(0)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    1. Study & Warmup
+                </button>
+                <button class="tab-btn" onclick="showTab(1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    2. Reading & Quiz
+                </button>
+                <button class="tab-btn" onclick="showTab(2)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    3. Produce & Practice
+                </button>
+            </div>
+
+            <!-- Tab 1: Study & Warmup -->
+            <div class="tab-content active">
+                <div class="reference-block">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                        Grammar Guide: A2 Present Tenses
+                    </h3>
+                    <ul style="margin-top: 0.5rem; line-height: 1.8;">
+                        <li>A2 learners should master when to switch between habits (Present Simple) and ongoing situations (Present Continuous).</li><li>State verbs (love, know, believe, want) are NOT usually used in the continuous form, even if they refer to now (e.g. I want an ice cream now, NOT I am wanting).</li>
+                    </ul>
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        Essential Vocabulary
+                    </h3>
+                    <div class="vocab-list">
+                        <div class="vocab-item"><span class="vocab-word">freelancer</span>a person who works independently rather than for a single company.</div><div class="vocab-item"><span class="vocab-word">project</span>a planned piece of work.</div><div class="vocab-item"><span class="vocab-word">abroad</span>in or to a foreign country.</div><div class="vocab-item"><span class="vocab-word">currently</span>at the present time; now.</div><div class="vocab-item"><span class="vocab-word">prefer</span>to like one thing better than another.</div>
+                    </div>
+                </div>
+                
+                <div class="learning-tip">
+                    <span>&#x1f4a1; <strong>Warmup Tip:</strong> Complete the exercises below. Your answers are graded and saved automatically!</span>
+                </div>
+                
+                <h3 style="margin-bottom: 1.5rem; font-weight: 800; font-size: 1.4rem; color: var(--primary);">Task 1: Warmup Quiz</h3>
+                <div class="question-block">  <div class="question-text">    <span>1. I ______ how to solve this coding problem, but I need some help.</span>    <button class="audio-btn" onclick="speak('I blankblankblankblankblankblank how to solve this coding problem, but I need some help.')">      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>      Listen</button>  </div>  <div class="options-container">    <button class="option-btn" data-correct="true" onclick="checkChoice(this, 0, true, 's1-exp-0', 0, false)">know</button>    <button class="option-btn" data-correct="false" onclick="checkChoice(this, 0, false, 's1-exp-0', 1, false)">am knowing</button>    <button class="option-btn" data-correct="false" onclick="checkChoice(this, 0, false, 's1-exp-0', 2, false)">knows</button>  </div>  <div id="s1-exp-0" class="explanation">&#x1f4a1; <strong>Explanation:</strong> 'Know' is a state verb and is not used in the continuous form.</div></div><div class="question-block">  <div class="question-text">    <span>2. She usually works from home, but this week she ______ a client in Berlin.</span>    <button class="audio-btn" onclick="speak('She usually works from home, but this week she blankblankblankblankblankblank a client in Berlin.')">      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>      Listen</button>  </div>  <div class="options-container">    <button class="option-btn" data-correct="false" onclick="checkChoice(this, 1, false, 's1-exp-1', 0, false)">visits</button>    <button class="option-btn" data-correct="true" onclick="checkChoice(this, 1, true, 's1-exp-1', 1, false)">is visiting</button>    <button class="option-btn" data-correct="false" onclick="checkChoice(this, 1, false, 's1-exp-1', 2, false)">visit</button>  </div>  <div id="s1-exp-1" class="explanation">&#x1f4a1; <strong>Explanation:</strong> 'This week' indicates a temporary action, which requires Present Continuous: 'is visiting'.</div></div><div class="question-block">  <div class="question-text">    <span>3. Do you ______ (prefer) coffee or tea? (Type the correct form of prefer)</span>    <button class="audio-btn" onclick="speak('Do you blankblankblankblankblankblank (prefer) coffee or tea? (Type the correct form of prefer)')">      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>      Listen</button>  </div>  <div style="margin-top: 0.5rem; display: flex; gap: 0.75rem; align-items: center;">    <input type="text" id="fill-2" class="fill-input" placeholder="Type answer here..." oninput="saveFillValue('fill-2', 2)">    <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" onclick="checkFill('fill-2', 'prefer', 's1-exp-2', 2)">Check</button>  </div>  <div id="s1-exp-2" class="explanation">&#x1f4a1; <strong>Explanation:</strong> 'Prefer' is a state verb, so we use Present Simple: 'prefer'.</div></div><div class="question-block">  <div class="question-text">    <span>4. They ______ for a new office space currently.</span>    <button class="audio-btn" onclick="speak('They blankblankblankblankblankblank for a new office space currently.')">      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>      Listen</button>  </div>  <div class="options-container">    <button class="option-btn" data-correct="false" onclick="checkChoice(this, 3, false, 's1-exp-3', 0, false)">look</button>    <button class="option-btn" data-correct="true" onclick="checkChoice(this, 3, true, 's1-exp-3', 1, false)">are looking</button>    <button class="option-btn" data-correct="false" onclick="checkChoice(this, 3, false, 's1-exp-3', 2, false)">looks</button>  </div>  <div id="s1-exp-3" class="explanation">&#x1f4a1; <strong>Explanation:</strong> 'Currently' indicates an ongoing action happening around now, requiring 'are looking'.</div></div><div class="question-block">  <div class="question-text">    <span>5. He ______ (not/understand) the new travel policy. (Type: doesn't understand or isn't understanding)</span>    <button class="audio-btn" onclick="speak('He blankblankblankblankblankblank (not/understand) the new travel policy. (Type: doesn\'t understand or isn\'t understanding)')">      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>      Listen</button>  </div>  <div style="margin-top: 0.5rem; display: flex; gap: 0.75rem; align-items: center;">    <input type="text" id="fill-4" class="fill-input" placeholder="Type answer here..." oninput="saveFillValue('fill-4', 4)">    <button class="btn btn-secondary" style="padding: 0.4rem 1rem;" onclick="checkFill('fill-4', 'doesn\'t understand', 's1-exp-4', 4)">Check</button>  </div>  <div id="s1-exp-4" class="explanation">&#x1f4a1; <strong>Explanation:</strong> 'Understand' is a state verb; it cannot be used in Present Continuous.</div></div>
+            </div>
+
+            <!-- Tab 2: Reading & Quiz -->
+            <div class="tab-content">
+                <div class="learning-tip">
+                    <span>&#x1f4da; <strong>Reading Tip:</strong> Read the passage below, and use the <strong>Listen</strong> button to practice hearing the pronunciation.</span>
+                </div>
+                <h3 style="margin-bottom: 1.5rem; font-weight: 800; font-size: 1.4rem; color: var(--primary);">Task 2: Reading Comprehension</h3>
+                <div class="reading-passage">  Sophie is a freelance graphic designer. She lives in Canada, but she often travels abroad. Currently, she is staying in a shared apartment in Lisbon, Portugal. She usually wakes up at 8:00 AM and starts working at her laptop by 9:00 AM. But today is a national holiday in Portugal. She isn't working today; she is exploring the historic streets of Alfama. She loves Lisbon because the sun always shines, and she knows many local designers here.  <div style="margin-top: 1.25rem;">    <button class="audio-btn" onclick="speak('Sophie is a freelance graphic designer. She lives in Canada, but she often travels abroad. Currently, she is staying in a shared apartment in Lisbon, Portugal. She usually wakes up at 8:00 AM and starts working at her laptop by 9:00 AM. But today is a national holiday in Portugal. She isn\'t working today; she is exploring the historic streets of Alfama. She loves Lisbon because the sun always shines, and she knows many local designers here.')">      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>      Listen to Passage</button>  </div></div><div class="question-block">  <div class="question-text">1. What is Sophie's job?</div>  <div class="options-container">    <button class="option-btn" data-correct="false" onclick="checkReading(this, 0, false, 's2-exp-0', 0)">A teacher</button>    <button class="option-btn" data-correct="true" onclick="checkReading(this, 0, true, 's2-exp-0', 1)">A freelance graphic designer</button>    <button class="option-btn" data-correct="false" onclick="checkReading(this, 0, false, 's2-exp-0', 2)">A travel agent</button>  </div>  <div id="s2-exp-0" class="explanation">&#x1f4a1; <strong>Explanation:</strong> The text states: 'Sophie is a freelance graphic designer.'</div></div><div class="question-block">  <div class="question-text">2. Why isn't Sophie working today?</div>  <div class="options-container">    <button class="option-btn" data-correct="false" onclick="checkReading(this, 1, false, 's2-exp-1', 0)">She is sick.</button>    <button class="option-btn" data-correct="true" onclick="checkReading(this, 1, true, 's2-exp-1', 1)">It is a national holiday.</button>    <button class="option-btn" data-correct="false" onclick="checkReading(this, 1, false, 's2-exp-1', 2)">She is visiting her parents.</button>  </div>  <div id="s2-exp-1" class="explanation">&#x1f4a1; <strong>Explanation:</strong> The text states: 'But today is a national holiday in Portugal. She isn't working today...'</div></div><div class="question-block">  <div class="question-text">3. In Lisbon, Sophie is currently staying in a hotel.</div>  <div class="options-container">    <button class="option-btn" data-correct="false" onclick="checkReading(this, 2, false, 's2-exp-2', 0)">True</button>    <button class="option-btn" data-correct="true" onclick="checkReading(this, 2, true, 's2-exp-2', 1)">False</button>  </div>  <div id="s2-exp-2" class="explanation">&#x1f4a1; <strong>Explanation:</strong> The text states: 'Currently, she is staying in a shared apartment in Lisbon...'</div></div>
+            </div>
+
+            <!-- Tab 3: Produce & Speak/Write -->
+            <div class="tab-content">
+                <h3 style="margin-bottom: 1.5rem; font-weight: 800; font-size: 1.4rem; color: var(--primary);">Task 3: Active Production</h3>
+                <div class="production-container">  <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;">Write 4 sentences. Explain what you do for a living or study, your usual weekly tasks, and what special project you are working on or studying this week.</p>  <div class="learning-tip">    <span>&#x1f4a1; <strong>Tip:</strong> Try to write as much as you can, focusing on the target grammar! Your progress is auto-saved locally.</span>  </div>  <div class="reference-block" style="margin-bottom: 1rem;">    <h4 style="color: var(--primary); font-size: 0.95rem;">&#x1f511; Recommended Vocabulary to use:</h4>    <p style="margin-top: 0.35rem; font-weight: 700; font-size: 0.95rem;">work as a..., usually, this week, currently working on</p>  </div>  <textarea placeholder="Example: I am a marketing assistant. I usually write social media posts. This week, I am designing a big presentation..." oninput="updateCharCount(this.value); saveWriting(this.value);"></textarea>  <div class="word-count" id="char-count">0 characters</div>  <div>    <button class="btn" onclick="toggleModelAnswer()">Compare with Model Answer</button>  </div>  <div id="model-answer" class="model-answer-box">    <strong style="color: var(--success); font-weight: 800; font-size: 1.05rem;">&#x2728; Model Answer:</strong><br><p style="margin-top: 0.5rem; line-height: 1.7; font-size: 1.05rem;">I work as an ESL teacher online. I usually prepare lessons in the morning. This week, however, I am writing a series of interactive worksheets for my teenage students.</p>    <br><button class="audio-btn" style="background: white; border: 1px solid var(--success); color: var(--success);" onclick="speak('I work as an ESL teacher online. I usually prepare lessons in the morning. This week, however, I am writing a series of interactive worksheets for my teenage students.')">      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>      Listen to Model Answer</button>  </div></div>
+            </div>
+
+            <!-- Tab 4: Summary -->
+            <div class="tab-content">
+                <div class="summary-card">
+                    <h2 style="font-size: 2.25rem; font-weight: 800; color: var(--primary);">Daily Challenge Complete! &#x1f389;</h2>
+                    <div class="score-circle" id="final-score">0/0</div>
+                    <p id="summary-text" style="font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 2rem;">Calculating progress...</p>
+                    
+                    <div class="footer-nav">
+                        <a href="day12.html" class="btn btn-secondary" style="text-decoration: none;">&#x23ea; Previous Day</a>
+                        <a href="day14.html" class="btn" style="text-decoration: none;">Next Day &#x23e9;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-controls">
+                <button class="btn btn-secondary" id="prevBtn" onclick="nextPrev(-1)">
+                    &larr; Back
+                </button>
+                <button class="btn" id="nextBtn" onclick="nextPrev(1)">
+                    Next Task &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+    const dayIndex = 13;
+    const dayKey = 'day_13';
+    let currentTab = 0;
+    const totalTabs = 4; // 3 tasks + Summary
+    let scores = { section1: 0, section2: 0 };
+    const totalQuestions = 8;
+    
+    // Theme logic
+    function initTheme() {
+        const theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        const icon = document.getElementById('theme-icon');
+        if (icon) icon.innerHTML = theme === 'dark' ? '&#x2600;&#xfe0f;' : '&#x1f319;';
+    }
+    
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        const icon = document.getElementById('theme-icon');
+        if (icon) icon.innerHTML = next === 'dark' ? '&#x2600;&#xfe0f;' : '&#x1f319;';
+    }
+    
+    // Tab switching
+    function showTab(n) {
+        const tabs = document.getElementsByClassName('tab-content');
+        const tabBtns = document.getElementsByClassName('tab-btn');
+        
+        // Hide all tabs
+        for (let i = 0; i < tabs.length; i++) {
+            tabs[i].classList.remove('active');
+        }
+        for (let i = 0; i < tabBtns.length; i++) {
+            tabBtns[i].classList.remove('active');
+        }
+        
+        // Show current tab
+        tabs[n].classList.add('active');
+        if (tabBtns[n]) tabBtns[n].classList.add('active');
+        
+        currentTab = n;
+        
+        // Progress bar
+        const progress = (n / (totalTabs - 1)) * 100;
+        document.getElementById('progress-bar').style.width = progress + '%';
+        
+        // Nav button control
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        if (prevBtn) prevBtn.style.display = n === 0 ? 'none' : 'inline-block';
+        if (nextBtn) {
+            if (n === totalTabs - 1) {
+                nextBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'inline-block';
+                nextBtn.innerText = n === totalTabs - 2 ? 'Finish & Summary' : 'Next Task';
+            }
+        }
+        
+        if (n === totalTabs - 1) {
+            calculateAndShowSummary();
+        }
+    }
+    
+    function nextPrev(n) {
+        if (n === 1 && !validateForm()) return false;
+        
+        const tabs = document.getElementsByClassName('tab-content');
+        let nextTab = currentTab + n;
+        
+        if (nextTab >= totalTabs) return false;
+        showTab(nextTab);
+    }
+    
+    function validateForm() {
+        return true;
+    }
+    
+    // Text to Speech
+    function speak(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            window.speechSynthesis.speak(utterance);
+        } else {
+            alert('Your browser does not support text-to-speech.');
+        }
+    }
+    
+    // Local Storage Answer Save & Load System
+    function saveChoiceAnswer(section, questionIdx, optionIdx, isCorrect, explanationId) {
+        localStorage.setItem(`${dayKey}_${section}_q_${questionIdx}_selected`, optionIdx);
+        localStorage.setItem(`${dayKey}_${section}_q_${questionIdx}_checked`, 'true');
+        localStorage.setItem(`${dayKey}_${section}_q_${questionIdx}_is_correct`, isCorrect ? 'true' : 'false');
+        
+        recalculateLiveScores();
+    }
+    
+    function saveFillValue(inputId, questionIdx) {
+        const input = document.getElementById(inputId);
+        localStorage.setItem(`${dayKey}_s1_q_${questionIdx}_val`, input.value);
+    }
+    
+    function saveFillChecked(questionIdx, isCorrect) {
+        localStorage.setItem(`${dayKey}_s1_q_${questionIdx}_checked`, 'true');
+        localStorage.setItem(`${dayKey}_s1_q_${questionIdx}_is_correct`, isCorrect ? 'true' : 'false');
+        
+        recalculateLiveScores();
+    }
+    
+    function saveWriting(val) {
+        localStorage.setItem(`${dayKey}_writing`, val);
+    }
+    
+    function saveSpeaking(val) {
+        localStorage.setItem(`${dayKey}_speaking`, val);
+    }
+    
+    function saveModelAnswerShown() {
+        localStorage.setItem(`${dayKey}_model_shown`, 'true');
+    }
+    
+    function recalculateLiveScores() {
+        scores.section1 = 0;
+        scores.section2 = 0;
+        
+        for (let i = 0; i < 20; i++) {
+            if (localStorage.getItem(`${dayKey}_s1_q_${i}_is_correct`) === 'true') {
+                scores.section1++;
+            }
+            if (localStorage.getItem(`${dayKey}_s2_q_${i}_is_correct`) === 'true') {
+                scores.section2++;
+            }
+        }
+    }
+    
+    function loadSavedAnswers() {
+        const s1Questions = document.querySelectorAll('.tab-content:nth-of-type(1) .question-block');
+        s1Questions.forEach((qBlock, qIdx) => {
+            const checked = localStorage.getItem(`${dayKey}_s1_q_${qIdx}_checked`) === 'true';
+            const optionBtns = qBlock.querySelectorAll('.option-btn');
+            if (optionBtns.length > 0) {
+                const selectedOpt = localStorage.getItem(`${dayKey}_s1_q_${qIdx}_selected`);
+                if (selectedOpt !== null) {
+                    const selectedBtn = optionBtns[selectedOpt];
+                    if (selectedBtn) {
+                        selectedBtn.classList.add('selected');
+                        if (checked) {
+                            const isCorrect = localStorage.getItem(`${dayKey}_s1_q_${qIdx}_is_correct`) === 'true';
+                            if (isCorrect) {
+                                selectedBtn.classList.add('correct');
+                            } else {
+                                selectedBtn.classList.add('incorrect');
+                                optionBtns.forEach(btn => {
+                                    if (btn.dataset.correct === "true") btn.classList.add('correct');
+                                });
+                            }
+                            const exp = qBlock.querySelector('.explanation');
+                            if (exp) exp.classList.add('show');
+                        }
+                    }
+                }
+            } else {
+                const input = qBlock.querySelector('.fill-input');
+                if (input) {
+                    const savedVal = localStorage.getItem(`${dayKey}_s1_q_${qIdx}_val`);
+                    if (savedVal !== null) input.value = savedVal;
+                    if (checked) {
+                        const isCorrect = localStorage.getItem(`${dayKey}_s1_q_${qIdx}_is_correct`) === 'true';
+                        input.disabled = true;
+                        if (isCorrect) {
+                            input.classList.add('correct');
+                        } else {
+                            input.classList.add('incorrect');
+                        }
+                        const exp = qBlock.querySelector('.explanation');
+                        if (exp) exp.classList.add('show');
+                    }
+                }
+            }
+        });
+        
+        const s2Questions = document.querySelectorAll('.tab-content:nth-of-type(2) .question-block');
+        s2Questions.forEach((qBlock, qIdx) => {
+            const checked = localStorage.getItem(`${dayKey}_s2_q_${qIdx}_checked`) === 'true';
+            const optionBtns = qBlock.querySelectorAll('.option-btn');
+            const selectedOpt = localStorage.getItem(`${dayKey}_s2_q_${qIdx}_selected`);
+            if (selectedOpt !== null && optionBtns.length > 0) {
+                const selectedBtn = optionBtns[selectedOpt];
+                if (selectedBtn) {
+                    selectedBtn.classList.add('selected');
+                    if (checked) {
+                        const isCorrect = localStorage.getItem(`${dayKey}_s2_q_${qIdx}_is_correct`) === 'true';
+                        if (isCorrect) {
+                            selectedBtn.classList.add('correct');
+                        } else {
+                            selectedBtn.classList.add('incorrect');
+                            optionBtns.forEach(btn => {
+                                if (btn.dataset.correct === "true") btn.classList.add('correct');
+                            });
+                        }
+                        const exp = qBlock.querySelector('.explanation');
+                        if (exp) exp.classList.add('show');
+                    }
+                }
+            }
+        });
+        
+        const textareas = document.querySelectorAll('textarea');
+        if (textareas.length > 0) {
+            const writingVal = localStorage.getItem(`${dayKey}_writing`);
+            if (writingVal !== null && textareas[0]) {
+                textareas[0].value = writingVal;
+                updateCharCount(writingVal);
+            }
+            const speakingVal = localStorage.getItem(`${dayKey}_speaking`);
+            if (speakingVal !== null && textareas[1]) {
+                textareas[1].value = speakingVal;
+            }
+        }
+        
+        if (localStorage.getItem(`${dayKey}_model_shown`) === 'true') {
+            const box = document.getElementById('model-answer');
+            if (box) box.classList.add('show');
+        }
+        
+        recalculateLiveScores();
+    }
+    
+    // Check Multi-Choice
+    function checkChoice(btn, questionIdx, isCorrect, explanationId, optionIdx, isReadingSection) {
+        const parent = btn.parentNode;
+        const buttons = parent.getElementsByClassName('option-btn');
+        const section = isReadingSection ? 's2' : 's1';
+        
+        let alreadySelected = false;
+        for (let b of buttons) {
+            if (b.classList.contains('correct') || b.classList.contains('incorrect')) {
+                alreadySelected = true;
+            }
+        }
+        if (alreadySelected) return;
+        
+        btn.classList.add('selected');
+        if (isCorrect) {
+            btn.classList.add('correct');
+        } else {
+            btn.classList.add('incorrect');
+            for (let b of buttons) {
+                if (b.dataset.correct === "true") {
+                    b.classList.add('correct');
+                }
+            }
+        }
+        
+        saveChoiceAnswer(section, questionIdx, optionIdx, isCorrect, explanationId);
+        const exp = document.getElementById(explanationId);
+        if (exp) exp.classList.add('show');
+    }
+    
+    // Check Fill in the Blanks
+    function checkFill(inputId, correctAnswer, explanationId, questionIdx) {
+        const input = document.getElementById(inputId);
+        if (!input || input.disabled) return;
+        
+        const val = input.value.trim().toLowerCase();
+        const correct = correctAnswer.trim().toLowerCase();
+        input.disabled = true;
+        let isCorrect = false;
+        
+        if (val === correct) {
+            input.classList.add('correct');
+            isCorrect = true;
+        } else {
+            input.classList.add('incorrect');
+            input.value = input.value + ' (Correct: ' + correctAnswer + ')';
+        }
+        
+        saveFillChecked(questionIdx, isCorrect);
+        const exp = document.getElementById(explanationId);
+        if (exp) exp.classList.add('show');
+    }
+    
+    function checkReading(btn, questionIdx, isCorrect, explanationId, optionIdx) {
+        checkChoice(btn, questionIdx, isCorrect, explanationId, optionIdx, true);
+    }
+    
+    function toggleModelAnswer() {
+        const box = document.getElementById('model-answer');
+        if (box) {
+            box.classList.toggle('show');
+            if (box.classList.contains('show')) {
+                saveModelAnswerShown();
+            } else {
+                localStorage.removeItem(`${dayKey}_model_shown`);
+            }
+        }
+    }
+    
+    function updateCharCount(val) {
+        const count = val.length;
+        const countDiv = document.getElementById('char-count');
+        if (countDiv) countDiv.innerText = count + ' characters';
+    }
+    
+    let recording = false;
+    let recordTimer;
+    function toggleRecording() {
+        const status = document.getElementById('record-status');
+        const btn = document.getElementById('mic-btn');
+        if (!recording) {
+            recording = true;
+            status.classList.add('active');
+            status.innerText = '\uD83D\uDD34 Recording... Speak now! (Web Speech API active)';
+            btn.innerText = '\u23F9\uFE0F Stop Recording';
+            
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                recognition.lang = 'en-US';
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    const speechInput = document.getElementById('speech-input');
+                    if (speechInput) {
+                        speechInput.value = transcript;
+                        saveSpeaking(transcript);
+                    }
+                };
+                recognition.start();
+                recognition.onend = function() {
+                    stopRecordingSimulation();
+                }
+            } else {
+                recordTimer = setTimeout(() => {
+                    stopRecordingSimulation();
+                }, 4000);
+            }
+        } else {
+            stopRecordingSimulation();
+        }
+    }
+    
+    function stopRecordingSimulation() {
+        clearTimeout(recordTimer);
+        recording = false;
+        const status = document.getElementById('record-status');
+        const btn = document.getElementById('mic-btn');
+        if (status) {
+            status.classList.remove('active');
+            status.innerText = '\u2705 Recording saved. Listen to your text-to-speech pronunciation!';
+        }
+        if (btn) btn.innerText = '\uD83C\uDFA4 Start Recording';
+    }
+    
+    function calculateAndShowSummary() {
+        recalculateLiveScores();
+        const totalPossible = totalQuestions; 
+        const earned = scores.section1 + scores.section2;
+        const pct = totalPossible > 0 ? Math.round((earned / totalPossible) * 100) : 100;
+        
+        document.getElementById('final-score').innerText = earned + '/' + totalPossible;
+        const summaryText = document.getElementById('summary-text');
+        if (pct >= 80) {
+            summaryText.innerText = 'Excellent job! You have fully mastered today\'s topics. Keep it up!';
+            triggerConfetti();
+        } else if (pct >= 50) {
+            summaryText.innerText = 'Good effort! You got more than half correct. Review the grammar references and try again tomorrow.';
+        } else {
+            summaryText.innerText = 'Keep practicing! Reviewing the grammar references can help clarify the structures.';
+        }
+        
+        localStorage.setItem('day_13_completed', 'true');
+        localStorage.setItem('day_13_score', earned);
+    }
+    
+    function triggerConfetti() {
+        const canvas = document.getElementById('confetti');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+        const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#ec4899'];
+        for (let i = 0; i < 100; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                r: Math.random() * 6 + 4,
+                d: Math.random() * canvas.height,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                tilt: Math.random() * 10 - 5,
+                tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+                tiltAngle: 0
+            });
+        }
+        
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                p.x += Math.sin(p.tiltAngle);
+                p.tilt = Math.sin(p.tiltAngle - idx / 3) * 15;
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                ctx.stroke();
+            });
+            updateParticles();
+        }
+        
+        function updateParticles() {
+            let remaining = 0;
+            particles.forEach((p) => {
+                if (p.y < canvas.height) remaining++;
+            });
+            if (remaining > 0) requestAnimationFrame(draw);
+        }
+        draw();
+    }
+    
+    window.onload = function() {
+        initTheme();
+        loadSavedAnswers();
+        showTab(0);
+    };
+    
+    </script>
+</body>
+</html>
